@@ -12,6 +12,34 @@ A self-contained music player built on a Raspberry Pi 3B+ with the official 7" t
 
 Other Pi models or displays may work, but would need the steps in Part 2 checking (see [Known limitations](#known-limitations)). The full parts list is under [Hardware](#hardware).
 
+## Software layers at a glance
+
+The player is a stack of software, each layer building on the one below it:
+
+```
+ ┌──────────────────────────────────────────────────────────────────────┐
+ │ 5. Controls     Jivelite-vis on the touchscreen                      │
+ │                 Lyrion web UI / Material Skin in a phone or browser  │
+ ├──────────────────────────────────────────────────────────────────────┤
+ │ 4. Player       Squeezelite: plays the stream from Lyrion            │
+ ├──────────────────────────────────────────────────────────────────────┤
+ │ 3. Music server Lyrion Music Server: library, playlists, artwork     │
+ │                 Samba: shares the music folder on the network        │
+ ├──────────────────────────────────────────────────────────────────────┤
+ │ 2. Drivers and  VC4 graphics, Goodix touch, USB drive mount          │
+ │    services     BlueZ (Bluetooth) + BlueALSA (Bluetooth audio)       │
+ ├──────────────────────────────────────────────────────────────────────┤
+ │ 1. OS           piCorePlayer 11.1.x, 64-bit (Linux, runs from RAM)   │
+ ├──────────────────────────────────────────────────────────────────────┤
+ │ 0. Hardware     Pi 3B+, Touch Display 2, USB drive, Bluetooth chip   │
+ └──────────────────────────────────────────────────────────────────────┘
+   Added by this project, across the layers: a watchdog script that keeps
+   Bluetooth and the player running, and a custom Jivelite startup script
+   that waits for the touchscreen.
+```
+
+Everything runs on the Pi itself. For what each piece does, see [Software components](#software-components); for how audio flows between them, see [How it fits together](#how-it-fits-together).
+
 This README has two parts:
 
 - **[Part 1 – Using the music player](#part-1--using-the-music-player)**: for the everyday listener. No technical knowledge needed.
