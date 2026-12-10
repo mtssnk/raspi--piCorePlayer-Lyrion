@@ -1,6 +1,8 @@
 # Touchscreen Music Player (piCorePlayer + Lyrion)
 
-A self-contained music player built on a Raspberry Pi 3B+ with the official 7" touchscreen. It stores its own music library on a USB drive, runs its own music server, and plays through any Bluetooth audio device (speaker or headphones). Everything is controlled from the touchscreen, or from a phone or computer on the same network.
+A self-contained music player built on a Raspberry Pi 3B+ with the official 7" touchscreen v2. It stores its own music library on a USB drive, runs its own music server.
+Only tested with Bluetooth.
+Controlled via Raspi touchscreen, or other local network devices in browser.
 
 **Built and tested on:**
 
