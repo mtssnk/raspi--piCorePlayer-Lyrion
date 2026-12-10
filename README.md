@@ -87,8 +87,9 @@ Ask the person who looks after the device (see [Part 2](#part-2--technical-guide
 13. [Backups and restore](#backups-and-restore)
 14. [Troubleshooting](#troubleshooting)
 15. [Known limitations](#known-limitations)
-16. [Reference: every file changed](#reference-every-file-changed)
-17. [Credits](#credits)
+16. [To do](#to-do)
+17. [Reference: every file changed](#reference-every-file-changed)
+18. [Credits](#credits)
 
 ---
 
@@ -750,6 +751,13 @@ Useful logs: `/var/log/pcp_jivelite.log` (touchscreen and Jivelite), `dmesg | gr
 - **Custom files sit outside pCP's updates.** After updating pCP or Jivelite-vis, re-check the custom Jivelite script, the placeholder daemon and the watchdog.
 - **Pulling the plug** risks corrupting Lyrion's database on the SD card. Keep a recent full card image.
 - **Tested on a Raspberry Pi 3B+ with piCorePlayer 11.1.x.** Other models need at least the touch controller address checking (see [Custom Jivelite startup](#5-custom-jivelite-startup-touchscreen-detection)).
+
+---
+
+### To do
+
+- Explore assigning the player a static IP or other stable local address, using an approach supported by the local network.
+- Explore a memorable, locally accessible URL or hostname for the player, without relying on a particular router or exposing it to the internet.
 
 ---
 
