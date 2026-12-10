@@ -61,10 +61,20 @@ Throughout Part 2, replace these placeholders with your own values:
 
 ### Switching it on
 
-1. Switch your **Bluetooth speaker or headphones on** first.
-2. Switch the music player on at the plug.
-3. Wait about **2 minutes**. The screen shows some text first, then the music menu.
-4. The speaker connects by itself within about a minute of the player starting. Many speakers play a short tone when they connect.
+1. Switch the music player on at the plug.
+2. Wait about **2 minutes**. The screen shows some text first, then the music menu.
+3. Switch your **Bluetooth speaker or headphones on**. You can do this before or after switching on the player; the order doesn't matter.
+4. The speaker connects by itself, usually within a minute. Many speakers play a short tone when they connect.
+
+### How the speaker connects
+
+You never need to connect the speaker yourself. Every 30 seconds, the player checks whether its speaker is connected, and if it isn't, it tries to connect it. It keeps doing this for as long as it's switched on. So:
+
+- If the speaker is **off**, the player just keeps trying. Switch the speaker on at any time and it connects within about 30 seconds.
+- If the speaker **switches off or goes out of range**, it reconnects within about 30 seconds of coming back. Press play again if the music had stopped.
+- If a **phone or laptop is connected to the speaker**, the speaker won't accept the player as well. Disconnect it on the phone and the player takes the speaker back within about 30 seconds.
+
+For the technical details, see [How the audio device reconnects](#how-the-audio-device-reconnects-polling).
 
 ### Playing music
 
@@ -372,6 +382,22 @@ Notes:
 - Check it's running: `ps | grep [s]q-watchdog`.
 
 Tested and passing: auto-connect after boot; device off/on; another device holding the audio device and then letting go; cold start from the plug.
+
+##### How the audio device reconnects (polling)
+
+The Pi doesn't wait for the Bluetooth device to announce itself. The watchdog **polls** it: every 30 seconds it asks BlueZ whether the device is connected (`bluetoothctl info <bt-mac>`). If not, it tries to connect (`bluetoothctl connect <bt-mac>`). It keeps trying forever, with no attempt limit and no back-off, so the order in which things are switched on doesn't matter.
+
+| Situation                                                          | What happens                                                                                                                                                                                                                         |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Device on before the Pi**                                        | The first check runs 30 seconds after the watchdog starts, near the end of boot. The device connects then.                                                                                                                         |
+| **Device off at boot, switched on later**                          | Each attempt fails quietly while the device is off. The next check after it's switched on connects it, so it takes up to 30 seconds (plus a few seconds for the connection itself).                                                |
+| **Device switched off, or goes out of range, while connected**     | BlueZ reports it as disconnected. The watchdog starts trying again and reconnects within about 30 seconds of it coming back.                                                                                                       |
+| **Another device (a phone or laptop) is connected to the speaker** | Most speakers accept only one audio source, so the Pi's attempts are refused while the phone holds it. Once the phone disconnects or is switched off, the next check takes the speaker back, within about 30 seconds.             |
+| **Speaker reconnects to the phone by itself**                      | If the phone is set to auto-connect, it can win the race after the speaker is switched on. The Pi keeps polling but can't connect until the phone lets go. The fix is **Forget This Device** on the phone (see [If something isn't working](#if-something-isnt-working)). |
+
+Playback isn't affected while the device is away: Squeezelite doesn't open its output until something plays (see [setting 1](#1-squeezelite-starts-even-if-the-audio-device-isnt-there-yet)), so it doesn't crash when there's no device. If music was playing when the device dropped, press play again once it's reconnected.
+
+This polling replaces pCP's BT Speaker Daemon, which reconnected every paired device every 13 seconds and caused audio stutters (see [why it was replaced](#3-pcps-bluetooth-daemon-is-replaced-by-a-placeholder)). Only the one device named in the `OUTPUT` setting is polled, and only while it isn't already connected, so the radio is left alone during playback.
 
 #### 5. Custom Jivelite startup (touchscreen detection)
 
