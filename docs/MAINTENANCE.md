@@ -269,7 +269,12 @@ Press **Ctrl+D** to exit. Useful logs:
 ## Adding music and rescanning the library
 
 1. Copy music to the USB drive, either over the network (Finder → **Cmd+K** → `smb://<pi-ip>`; share settings are on pCP's **Drives** tab), or by plugging the drive into a computer. If you take the drive out, shut the Pi down first, and remember pCP only mounts drives at boot.
-2. Rescan in Lyrion. Open `http://<pi-ip>:9000/Default/settings/index.html` (or in Material Skin: **⋮ → Server settings**). Under **Rescan Media Library**, choose:
+2. Rescan in Lyrion. Open Lyrion's settings page in one of these ways:
+   - from pCP: open `http://<pi-ip>`, go to the **Lyrion** tab, and click **Configure LMS**. (**LMS Web Page** opens Lyrion's main interface instead.)
+   - directly: `http://<pi-ip>:9000/Default/settings/index.html`
+   - in Material Skin: **⋮ → Server settings**
+
+   Under **Rescan Media Library**, choose:
    - **Look for new and changed media files**: quick, for added music
    - **Clear library and rescan everything**: full rebuild, after swapping drives or if the library looks wrong
 3. Click **Rescan**. Progress shows at the bottom of the page. **Don't power off during a scan**, because Lyrion is writing its database to the SD card.

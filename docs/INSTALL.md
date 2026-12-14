@@ -69,7 +69,7 @@ Follow [Wi-Fi](#2-wi-fi): SSID, password and **country code**, then Save and reb
 
 ### Step 6. Lyrion and Material Skin [pCP web, Lyrion web]
 
-1. **[pCP web]** Install Lyrion from the **LMS** (Lyrion) tab. If pCP asks during setup whether to install it, answer **Yes**.
+1. **[pCP web]** Install Lyrion from the **Lyrion** tab, and make sure **Set Autostart** is **Yes** so it starts at boot. If pCP asks during setup whether to install it, answer **Yes**.
 2. **[Lyrion web]** Install **Material Skin** from **Manage Plugins**.
 
 **Check:** `http://<pi-ip>:9000/material` opens.
@@ -219,7 +219,7 @@ Recommended: reserve a fixed IP address for the Pi in your router's DHCP setting
 
 ### 3. Lyrion Music Server
 
-Install Lyrion on the Pi when pCP offers it (or later from pCP's Lyrion tab). Then install the **Material Skin** plugin from Lyrion's settings (**Manage Plugins**).
+Install Lyrion on the Pi when pCP offers it (or later from pCP's **Lyrion** tab). Then install the **Material Skin** plugin from Lyrion's settings (**Manage Plugins**).
 
 ### 4. USB music drive
 
